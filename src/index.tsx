@@ -1,0 +1,75 @@
+import { serve } from '@hono/node-server'
+import { Hono } from 'hono'
+import { tailwind } from 'hono-tailwind'
+import { zValidator } from '@hono/zod-validator'
+import { z } from 'zod'
+
+const app = new Hono()
+
+app.use('/tailwind.css', tailwind())
+
+app.get('/', (c) => {
+  return c.html(
+    <html lang='en'>
+      <head>
+        <meta charSet='utf-8' />
+        <meta name='viewport' content='width=device-width, initial-scale=1' />
+        <link rel='stylesheet' href='/tailwind.css'></link>
+      </head>
+      <body>
+        <main className='flex flex-col justify-center items-center h-screen'>
+          <h1 className='mb-4'>Download files via sever</h1>
+          <form action='/api/download' className='flex flex-col'>
+            <textarea
+              name='url'
+              className='w-100 h-40 border-2 border-blue-100 hover:border-blue-200'
+            ></textarea>
+            <button className='px-4 py-2 bg-blue-600 self-center mt-4 text-white'>
+              submit
+            </button>
+          </form>
+        </main>
+      </body>
+    </html>,
+  )
+})
+
+app.get(
+  '/api/download',
+  zValidator('query', z.object({ url: z.string() })),
+  async (ctx) => {
+    const query = ctx.req.query()
+    const url = query.url
+    const response = await fetch(url)
+    if (!response.ok) {
+      return response
+    }
+    if (!response.body) {
+      return ctx.json({ message: 'No content to download' }, 502)
+    }
+    let contentDisposition = response.headers.get('Content-Disposition')
+    if (!contentDisposition) {
+      const urlPath = new URL(url).pathname
+      const filename = urlPath.substring(urlPath.lastIndexOf('/') + 1) || url
+      contentDisposition = `attachment; filename="${filename}"`
+    }
+    return ctx.body(response.body, {
+      headers: {
+        'Content-Disposition': contentDisposition,
+      },
+    })
+  },
+)
+
+app.onError((err, c) => {
+  console.error(err)
+  return c.json({ message: err.message }, 500)
+})
+
+
+serve({
+  fetch: app.fetch,
+  port: 10001
+}, (info) => {
+  console.log(`Server is running on http://localhost:${info.port}`)
+})

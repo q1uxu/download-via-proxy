@@ -2,13 +2,17 @@
   "name": "download-via-proxy",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch src/index.tsx",
     "build": "tsc",
     "start": "node dist/index.js"
   },
   "dependencies": {
     "@hono/node-server": "^1.14.3",
-    "hono": "^4.7.11"
+    "@hono/zod-validator": "^0.7.0",
+    "hono": "^4.7.11",
+    "hono-tailwind": "^2.2.0",
+    "tailwindcss": "^4.1.8",
+    "zod": "^3.25.51"
   },
   "devDependencies": {
     "@types/node": "^20.11.17",
