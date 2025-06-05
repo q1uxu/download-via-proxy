@@ -3,9 +3,11 @@ import { Hono } from 'hono'
 import { tailwind } from 'hono-tailwind'
 import { zValidator } from '@hono/zod-validator'
 import { z } from 'zod'
+import { logger } from 'hono/logger'
 
 const app = new Hono()
 
+app.use(logger())
 app.use('/tailwind.css', tailwind())
 
 app.get('/', (c) => {
