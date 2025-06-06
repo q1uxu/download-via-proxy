@@ -19,14 +19,14 @@ app.get('/', (c) => {
         <link rel='stylesheet' href='/tailwind.css'></link>
       </head>
       <body>
-        <main className='flex flex-col justify-center items-center h-screen'>
-          <h1 className='mb-4'>Download files via sever</h1>
+        <main className='flex flex-col justify-center items-center h-screen bg-black text-white'>
+          <h1 className='mb-4'>download files via proxy sever</h1>
           <form action='/api/download' className='flex flex-col'>
             <textarea
               name='url'
               className='w-100 h-40 border-2 border-blue-100 hover:border-blue-200'
             ></textarea>
-            <button className='px-4 py-2 bg-blue-600 self-center mt-4 text-white'>
+            <button className='px-4 py-2 bg-blue-600 self-center mt-4'>
               submit
             </button>
           </form>
