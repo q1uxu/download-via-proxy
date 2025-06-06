@@ -49,17 +49,17 @@ app.get(
     if (!response.body) {
       return ctx.json({ message: 'No content to download' }, 502)
     }
-    let contentDisposition = response.headers.get('Content-Disposition')
+    const headers: Record<string, string> = {}
+    response.headers.forEach((value, key) => {
+      headers[key] = value
+    })
+    const contentDisposition = response.headers.get('Content-Disposition')
     if (!contentDisposition) {
       const urlPath = new URL(url).pathname
       const filename = urlPath.substring(urlPath.lastIndexOf('/') + 1) || url
-      contentDisposition = `attachment; filename="${filename}"`
+      headers['Content-Disposition'] = `attachment; filename="${filename}"`
     }
-    return ctx.body(response.body, {
-      headers: {
-        'Content-Disposition': contentDisposition,
-      },
-    })
+    return ctx.body(response.body, { headers })
   },
 )
 
