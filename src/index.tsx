@@ -12,7 +12,7 @@ app.use('/tailwind.css', tailwind())
 
 app.get('/', (c) => {
   return c.html(
-    <html lang='en'>
+    <html lang='zh-CN'>
       <head>
         <meta charSet='utf-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
