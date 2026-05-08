@@ -1,4 +1,3 @@
-import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import { tailwind } from 'hono-tailwind'
 import { zValidator } from '@hono/zod-validator'
@@ -69,9 +68,9 @@ app.onError((err, c) => {
 })
 
 
-serve({
+const server = Bun.serve({
   fetch: app.fetch,
-  port: 10001
-}, (info) => {
-  console.log(`Server is running on http://localhost:${info.port}`)
+  port: 10001,
 })
+
+console.log(`Server is running on http://localhost:${server.port}`)

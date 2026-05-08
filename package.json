@@ -2,12 +2,10 @@
   "name": "download-via-proxy",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.tsx",
-    "build": "tsc",
-    "start": "node dist/index.js"
+    "dev": "bun --hot src/index.tsx",
+    "start": "bun src/index.tsx"
   },
   "dependencies": {
-    "@hono/node-server": "^1.14.3",
     "@hono/zod-validator": "^0.7.0",
     "hono": "^4.7.11",
     "hono-tailwind": "^2.2.0",
@@ -15,9 +13,7 @@
     "zod": "^3.25.51"
   },
   "devDependencies": {
-    "@types/node": "^20.11.17",
-    "tsx": "^4.7.1",
+    "bun-types": "^1.2.12",
     "typescript": "^5.8.3"
-  },
-  "packageManager": "pnpm@10.8.1+sha512.c50088ba998c67b8ca8c99df8a5e02fd2ae2e2b29aaf238feaa9e124248d3f48f9fb6db2424949ff901cffbb5e0f0cc1ad6aedb602cd29450751d11c35023677"
+  }
 }
